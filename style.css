@@ -1,0 +1,1229 @@
+/* =========================================================
+   ARISE SYSTEM 5.0
+   CLEAN FUTURISTIC INTERFACE
+   ========================================================= */
+
+/* =========================
+   1. ROOT VARIABLES
+   ========================= */
+
+:root {
+    --bg: #080610;
+    --panel: rgba(16, 12, 28, 0.88);
+    --panel2: rgba(23, 17, 36, 0.92);
+
+    --purple: #a855f7;
+    --violet: #7928ca;
+    --gold: #d9bd70;
+
+    --text: #eee8f7;
+    --muted: #9388a5;
+
+    --border: rgba(168, 85, 247, 0.22);
+
+    --green: #45e6a0;
+    --red: #ff6464;
+}
+
+/* =========================
+   2. GLOBAL RESET
+   ========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    background: var(--bg);
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    width: 100%;
+
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+
+    background: transparent;
+
+    overflow-x: hidden;
+    position: relative;
+    isolation: isolate;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =========================
+   3. FULL SCREEN BACKGROUND
+   ========================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            rgba(5, 4, 15, 0.52),
+            rgba(8, 5, 20, 0.76)
+        ),
+        url("/static/images/arise.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================
+   4. LOGO
+   ========================= */
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: white;
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+/* =========================
+   5. REGISTRATION SCREEN
+   ========================= */
+
+.welcome-screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: transparent !important;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* No separate image or laser animation */
+
+.intro-image,
+.laser-beam,
+.intro-overlay,
+.intro-background {
+    display: none !important;
+    animation: none !important;
+}
+
+/* Intro content */
+
+.intro-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 480px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 1 !important;
+    transform: none !important;
+
+    animation: none !important;
+}
+
+/* Intro title */
+
+.intro-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 5vw, 42px);
+
+    font-weight: 900;
+    letter-spacing: 6px;
+
+    color: white;
+
+    text-align: center;
+
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 15px rgba(168, 85, 247, 0.6),
+        0 0 35px rgba(121, 40, 202, 0.4);
+}
+
+.intro-subtitle {
+    color: var(--gold);
+
+    font-family: 'Orbitron', sans-serif;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    text-align: center;
+
+    margin-bottom: 25px;
+}
+
+.intro-footer {
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+
+    text-align: center;
+
+    margin-top: 20px;
+}
+
+/* Registration card */
+
+.registration-box {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 40px;
+
+    background: rgba(13, 9, 24, 0.88);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border: 1px solid var(--border);
+
+    text-align: center;
+
+    box-shadow:
+        0 0 50px rgba(168, 85, 247, 0.12),
+        0 15px 50px rgba(0, 0, 0, 0.35);
+
+    animation: none !important;
+}
+
+.registration-box .logo {
+    font-size: 42px;
+    margin-bottom: 30px;
+}
+
+.registration-box h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 23px;
+    margin: 18px 0;
+}
+
+.registration-box p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.registration-box input {
+    width: 100%;
+    padding: 15px;
+
+    background: rgba(8, 6, 16, 0.95);
+
+    border: 1px solid var(--border);
+
+    color: white;
+    outline: none;
+
+    margin-bottom: 15px;
+}
+
+.registration-box input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 12px rgba(168, 85, 247, 0.2);
+}
+
+.eyebrow {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.database-info {
+    margin-top: 25px;
+    color: var(--muted);
+}
+
+.database-info span {
+    color: var(--gold);
+}
+
+#playerList {
+    margin: 15px 0;
+}
+
+.player-option {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 10px;
+    margin: 5px 0;
+
+    background: var(--panel2);
+    border: 1px solid var(--border);
+
+    cursor: pointer;
+}
+
+.player-option:hover {
+    border-color: var(--gold);
+}
+
+.message {
+    margin: 10px 0;
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* =========================
+   6. BUTTONS
+   ========================= */
+
+.gold-btn,
+.outline-btn {
+    display: inline-block;
+
+    padding: 12px 18px;
+    margin: 6px 3px;
+
+    border: none;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    transition: 0.25s;
+}
+
+.gold-btn {
+    background: var(--gold);
+    color: #171124;
+    font-weight: 800;
+}
+
+.gold-btn:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+.outline-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--gold);
+}
+
+.outline-btn:hover {
+    background: rgba(168, 85, 247, 0.12);
+    border-color: var(--gold);
+}
+
+.danger {
+    color: var(--red);
+    border-color: rgba(255, 100, 100, 0.4);
+}
+
+/* =========================
+   7. MAIN SYSTEM
+   ========================= */
+
+.system {
+    display: none;
+
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* =========================
+   8. SIDEBAR
+   ========================= */
+
+.sidebar {
+    position: fixed;
+
+    top: 0;
+    bottom: 0;
+    left: 0;
+
+    width: 245px;
+
+    background: rgba(12, 9, 21, 0.92);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    border-right: 1px solid var(--border);
+
+    padding: 28px 18px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 100;
+
+    overflow-y: auto;
+}
+
+.system-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin: 10px 0 35px;
+}
+
+.nav-label {
+    color: #665b77;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin: 18px 10px 10px;
+}
+
+.nav {
+    width: 100%;
+
+    text-align: left;
+
+    padding: 13px;
+    margin: 3px 0;
+
+    border: 1px solid transparent;
+
+    background: transparent;
+    color: var(--muted);
+
+    transition: 0.2s;
+}
+
+.nav:hover,
+.nav.active {
+    color: var(--gold);
+
+    background: rgba(168, 85, 247, 0.1);
+
+    border-color: var(--border);
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding-top: 30px;
+
+    color: var(--green);
+
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.online-dot,
+.assistant-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    background: var(--green);
+
+    border-radius: 50%;
+
+    margin-right: 8px;
+}
+
+/* =========================
+   9. MAIN CONTENT
+   ========================= */
+
+.main {
+    margin-left: 245px;
+
+    padding: 25px 35px 60px;
+
+    min-height: 100vh;
+
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-bottom: 1px solid var(--border);
+
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+}
+
+.location {
+    color: var(--muted);
+}
+
+.top-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.system-time {
+    color: var(--muted);
+}
+
+.rank-badge {
+    padding: 8px 13px;
+
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+/* =========================
+   10. PAGES
+   ========================= */
+
+.page {
+    display: none;
+    animation: appear 0.3s ease;
+}
+
+.active-page {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   11. DASHBOARD WELCOME
+   ========================= */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 35px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(28, 18, 48, 0.88),
+        rgba(16, 12, 28, 0.88)
+    );
+
+    border: 1px solid var(--border);
+
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 34px);
+    margin: 15px 0;
+}
+
+.welcome h1 span {
+    color: var(--gold);
+}
+
+.subtext {
+    color: var(--muted);
+}
+
+.level-card {
+    min-width: 130px;
+
+    padding: 20px;
+
+    background: rgba(8, 6, 16, 0.95);
+
+    border: 1px solid var(--gold);
+
+    text-align: center;
+}
+
+.level-card span,
+.level-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.level-card strong {
+    display: block;
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+
+    color: var(--gold);
+
+    margin: 10px 0;
+}
+
+/* =========================
+   12. PANELS
+   ========================= */
+
+.profile-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1.4fr 1fr;
+
+    gap: 18px;
+
+    margin-bottom: 35px;
+}
+
+.panel {
+    padding: 25px;
+
+    background: var(--panel);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    border: 1px solid var(--border);
+
+    margin-bottom: 18px;
+}
+
+.panel-title {
+    color: var(--gold);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.profile-card {
+    text-align: center;
+}
+
+.avatar {
+    width: 95px;
+    height: 95px;
+
+    margin: 0 auto 18px;
+
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #1c1230;
+}
+
+.avatar-inner {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 40px;
+    color: var(--gold);
+}
+
+.profile-card h2,
+.profile-card h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.gold-text {
+    color: var(--gold);
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.profile-details {
+    display: flex;
+    justify-content: space-around;
+
+    gap: 10px;
+
+    margin: 25px 0;
+    padding: 15px 0;
+
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-details b {
+    display: block;
+
+    color: white;
+    font-size: 19px;
+
+    margin-top: 5px;
+}
+
+/* =========================
+   13. XP SYSTEM
+   ========================= */
+
+.xp-number {
+    margin: 25px 0;
+}
+
+.xp-number strong {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 45px;
+    color: var(--gold);
+}
+
+.xp-number span {
+    color: var(--muted);
+}
+
+.xp-track,
+.attribute-track {
+    width: 100%;
+    height: 9px;
+
+    background: #282035;
+
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+#xpBar {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--violet),
+        var(--gold)
+    );
+
+    transition: width 0.5s;
+}
+
+.xp-info {
+    display: flex;
+    justify-content: space-between;
+
+    margin-top: 12px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.divider {
+    height: 1px;
+
+    background: var(--border);
+
+    margin: 25px 0;
+}
+
+.progress-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.progress-stats span {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.progress-stats strong {
+    display: block;
+
+    font-family: 'Orbitron', sans-serif;
+
+    color: var(--gold);
+    font-size: 20px;
+
+    margin-top: 8px;
+}
+
+.system-message {
+    margin-top: 30px;
+
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.system-message p {
+    margin-top: 10px;
+    color: var(--muted);
+}
+
+/* =========================
+   14. ATTRIBUTES
+   ========================= */
+
+.attribute {
+    display: grid;
+
+    grid-template-columns: 75px 1fr 25px;
+
+    gap: 10px;
+
+    align-items: center;
+
+    margin: 17px 0;
+
+    font-size: 11px;
+}
+
+.attribute span {
+    color: var(--muted);
+}
+
+.attribute b {
+    color: var(--gold);
+}
+
+.attribute-track i {
+    display: block;
+
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        var(--violet),
+        var(--gold)
+    );
+}
+
+/* =========================
+   15. SECTION HEADINGS
+   ========================= */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 35px 0 20px;
+
+    gap: 15px;
+}
+
+.section-heading h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+}
+
+.section-heading span {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================
+   16. QUESTS
+   ========================= */
+
+.quest-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.quest {
+    background: var(--panel);
+
+    border: 1px solid var(--border);
+
+    padding: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+}
+
+.quest h3 {
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.quest p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.quest .quest-xp {
+    color: var(--gold);
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.quest.completed {
+    border-color: var(--green);
+    opacity: 0.65;
+}
+
+.quest-icon {
+    font-size: 25px;
+}
+
+/* =========================
+   17. BOTTOM GRID
+   ========================= */
+
+.bottom-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+.bottom-grid .panel {
+    margin: 0;
+}
+
+.bottom-grid h2 {
+    margin-bottom: 12px;
+}
+
+/* =========================
+   18. INVENTORY
+   ========================= */
+
+.inventory-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+}
+
+.weapon-slot {
+    padding: 25px 15px;
+
+    background: var(--panel2);
+
+    border: 1px solid var(--border);
+
+    text-align: center;
+}
+
+.weapon-slot > span {
+    font-size: 35px;
+
+    display: block;
+
+    margin-bottom: 15px;
+}
+
+.weapon-slot h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.weapon-slot p {
+    color: var(--gold);
+    font-size: 12px;
+}
+
+.weapon-slot small {
+    display: block;
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* =========================
+   19. TRAINING
+   ========================= */
+
+.training-options {
+    margin: 20px 0;
+}
+
+.training-list {
+    padding-left: 22px;
+
+    color: var(--muted);
+
+    line-height: 2.2;
+}
+
+/* =========================
+   20. NOTIFICATION
+   ========================= */
+
+.notification {
+    position: fixed;
+
+    right: 25px;
+    bottom: 65px;
+
+    max-width: 320px;
+
+    padding: 17px 22px;
+
+    background: #1a1230;
+
+    border: 1px solid var(--gold);
+
+    color: var(--gold);
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(15px);
+
+    transition: 0.3s;
+
+    z-index: 2000;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================
+   21. ASSISTANT
+   ========================= */
+
+.assistant-indicator {
+    position: fixed;
+
+    bottom: 15px;
+    right: 20px;
+
+    padding: 10px 15px;
+
+    background: #100c1c;
+
+    border: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 10px;
+    letter-spacing: 1px;
+
+    z-index: 100;
+}
+
+/* =========================
+   22. TABLET RESPONSIVE
+   ========================= */
+
+@media (max-width: 1100px) {
+
+    .profile-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .attributes-panel {
+        grid-column: span 2;
+    }
+
+    .inventory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* =========================
+   23. MOBILE RESPONSIVE
+   ========================= */
+
+@media (max-width: 750px) {
+
+    .sidebar {
+        position: relative;
+
+        width: 100%;
+        height: auto;
+
+        padding: 15px;
+
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+
+        gap: 5px;
+    }
+
+    .sidebar .logo {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .sidebar .nav-label,
+    .sidebar-bottom,
+    .system-label {
+        display: none;
+    }
+
+    .nav {
+        width: auto;
+
+        padding: 9px;
+
+        font-size: 11px;
+    }
+
+    .main {
+        width: 100%;
+
+        margin-left: 0;
+
+        padding: 15px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .welcome {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-grid,
+    .bottom-grid,
+    .quest-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attributes-panel {
+        grid-column: auto;
+    }
+
+    .inventory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .assistant-indicator {
+        display: none;
+    }
+
+}
+
+/* =========================
+   24. SMALL MOBILE
+   ========================= */
+
+@media (max-width: 420px) {
+
+    .inventory-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-box {
+        padding: 25px;
+    }
+
+    .registration-box .logo {
+        font-size: 32px;
+    }
+
+    .registration-box h1 {
+        font-size: 19px;
+    }
+
+    .welcome-screen {
+        padding: 12px;
+    }
+
+    .intro-title {
+        letter-spacing: 3px;
+    }
+
+    .intro-subtitle {
+        letter-spacing: 2px;
+    }
+
+}
+
+/* =========================
+   25. BACKGROUND RESPONSIVENESS
+   ========================= */
+
+@media (max-width: 768px) {
+
+    body::before {
+        background-position: center center;
+    }
+
+}
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
+
+.page {
+    display: none;
+    width: 100%;
+}
+
+.page.active-page {
+    display: block;
+}
+
+/* =========================
+   END OF ARISE SYSTEM 5.0 CSS
+   ========================= */
